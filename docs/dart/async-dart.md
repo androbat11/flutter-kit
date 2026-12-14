@@ -1,0 +1,3 @@
+## Async dart
+* Dart executes your code on a single-threaded "Event loop". If your program waited synchronously for a slow network response, the entire application would freeze until the server replied.
+* Async operations return a `Future`- an object representing a value that will be available later. When an `async`function reaches an `await`expression, Dart pauses `only`that function without starting a new thread or blocking program.

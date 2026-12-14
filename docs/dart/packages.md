@@ -1,0 +1,2 @@
+## Create packages to organize code
+* dart create -t package name: This command creates a new directory named command_runner with the basic structure of a Dart package. You should now see a new folder command_runner in your project root, alongside your cli package.

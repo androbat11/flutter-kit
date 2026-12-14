@@ -10,3 +10,7 @@
  - dart create
  - dart build
  - dart new
+
+* Add dependencies
+  - Move to bin/project/pubspec.yaml
+  - In the dependencies section, add your dependency.
