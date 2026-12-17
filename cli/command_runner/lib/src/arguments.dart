@@ -1,6 +1,69 @@
-enum OptionType { flag, option }
+import 'dart:async';
+import 'dart:collection';
+import 'command_runner_base.dart';
 
-class Option {
+
+enum OptionType { flag, option }
+typedef GetOptionResponse = ({Option option, Object? input});
+
+/*
+ * In Dart, an abstract class is a class that cannot be instantiated directly (calling CliElement() causes a compile-time error). Instead, it serves as a blueprint or contract that other classes extend. 
+ *     ┌──────────────┐
+       │  CliElement  │ (abstract: blueprint for all CLI elements)
+       └──────┬───────┘
+              │
+      ┌───────┴───────┐
+      ▼               ▼
+┌───────────┐   ┌───────────┐
+│  Option   │   │  Command  │ (abstract: blueprint for commands)
+└───────────┘   └─────┬─────┘
+                      │
+                      ▼
+               ┌─────────────┐
+               │ HelpCommand │ (can be instantiated and run)
+               └─────────────┘
+
+*/
+abstract class CliElement {
+  String get name;
+  String? get help;
+
+  /* 
+  * In the case of flags, the default value is a bool.
+  * In other options and commands, the default value is a String.
+  * NB: flags are just Option objects that don't take areguments. 
+  */
+  Object? get defaultValue;
+  String? get valueHelp;
+
+  String get usage;
+}
+
+abstract class Command extends CliElement {
+  @override
+  String get name;
+
+  String get description;
+  bool get requiresArgument => false;
+
+  // https://www.geeksforgeeks.org/dart/dart-late-keyword/
+  late CommandRunner runner;
+
+  @override
+  String? help;
+
+  @override
+  String? defaultValue;
+
+  @override
+  String? valueHelp;
+
+  final List<Option> _options = [];
+
+  // UnmodifiableSetView<Option> get options =>
+}
+
+class Option extends CliElement {
   /* Option in this case represents the constructor of the class*/
   Option(
     this.name, {
@@ -14,14 +77,24 @@ class Option {
   /* final make sure those are inmutable 
    * You cannot change it after creation.
   */
+  @override
   final String name;
+
   final OptionType type;
+
+  @override
   final String? help;
+
   final String? abbr;
+
+  @override
   final Object? defaultValue;
+
+  @override
   final String? valueHelp;
 
   /* getter function */
+  @override
   String get usage {
     if (abbr != null) {
       return '-$abbr, --$name: $help';
@@ -35,7 +108,7 @@ class Option {
  * value.
 */
 class ArgResult {
-  String? commnad;
+  String? command;
   String? commandArg;
   Map<Option, Object?> options = {};
 
@@ -48,11 +121,13 @@ class ArgResult {
    * both the Option and its value without declaring a separete class. 
   */
   bool flag(String name) {
-    for (var option in options.keys.where(
-      (option) => option.type == OptionType.flag,
-    )) {
+    /* Filter all the flags options from the map.*/
+    var filteredFlags = options.keys.where((option) => option.type == OptionType.flag);
+    for (var option in filteredFlags) {
       if (option.name == name) {
-        return options[option] as bool;
+        /* option.name == name will be true in this scope */
+        /* otherwise, we just return false as default. */  
+        return options[option] = true;
       }
     }
     return false;
@@ -62,7 +137,7 @@ class ArgResult {
     return options.keys.any((option) => option.name == name);
   }
 
-  ({Option option, Object? input}) getOption(String name) {
+  GetOptionResponse getOption(String name) {
     var mapEntry = options.entries.firstWhere(
       (entry) => entry.key.name == name || entry.key.abbr == name,
     );
@@ -70,3 +145,4 @@ class ArgResult {
     return (option: mapEntry.key, input: mapEntry.value);
   }
 }
+
