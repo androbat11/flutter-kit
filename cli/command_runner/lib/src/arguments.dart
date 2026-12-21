@@ -1,10 +1,14 @@
 import 'dart:async';
 import 'dart:collection';
+
 import 'command_runner_base.dart';
 
-
 enum OptionType { flag, option }
-typedef GetOptionResponse = ({Option option, Object? input});
+
+typedef GetOptionResponse = ({
+  Option option,
+  Object? input,
+});
 
 /*
  * In Dart, an abstract class is a class that cannot be instantiated directly (calling CliElement() causes a compile-time error). Instead, it serves as a blueprint or contract that other classes extend. 
@@ -58,9 +62,68 @@ abstract class Command extends CliElement {
   @override
   String? valueHelp;
 
+  /* 
+   * Prefixing _options with an underscore (_) makes library-private,
+   * preventing code outside arguments.dart from modifying the list directly.
+   * (Only setters and getters)
+  */
   final List<Option> _options = [];
 
-  // UnmodifiableSetView<Option> get options =>
+  /* 
+   * @UnmodifableSetView: Exposes a read-only view of the command's
+   * options, ensuring callers cannot mutate internal state directly.
+   */
+  UnmodifiableSetView<Option> get options =>
+      UnmodifiableSetView(_options.toSet());
+
+  // addFlag and addOption provide controlled methods to create
+  // and register valid Option instances into the command
+  void addFlag(
+    String name, {
+    String? help,
+    String? abbr,
+    String? valueHelp,
+  }) {
+    _options.add(
+      Option(
+        name,
+        help: help,
+        abbr: abbr,
+        defaultValue: false,
+        valueHelp: valueHelp,
+        type: OptionType.flag,
+      ),
+    );
+  }
+
+  void addOption(
+    String name, {
+    String? help,
+    String? abbr,
+    String? defaultValue,
+    String? valueHelp,
+  }) {
+    _options.add(
+      Option(
+        name,
+        help: help,
+        abbr: abbr,
+        defaultValue: defaultValue,
+        valueHelp: valueHelp,
+        type: OptionType.option,
+      ),
+    );
+  }
+
+  // FutureOr -> Allows the method to return either a raw sync value
+  // or a Future for async operations.
+  FutureOr<Object?> run(ArgResults args);
+
+  // Formats the command's name and description for CLI
+  @override
+  String get usage {
+    return "$name: $description";
+  }
 }
 
 class Option extends CliElement {
@@ -107,8 +170,8 @@ class Option extends CliElement {
  * command-line input. It maps earch Option to its user-supplied
  * value.
 */
-class ArgResult {
-  String? command;
+class ArgResults {
+  Command? command;
   String? commandArg;
   Map<Option, Object?> options = {};
 
@@ -122,11 +185,13 @@ class ArgResult {
   */
   bool flag(String name) {
     /* Filter all the flags options from the map.*/
-    var filteredFlags = options.keys.where((option) => option.type == OptionType.flag);
+    var filteredFlags = options.keys.where(
+      (option) => option.type == OptionType.flag,
+    );
     for (var option in filteredFlags) {
       if (option.name == name) {
         /* option.name == name will be true in this scope */
-        /* otherwise, we just return false as default. */  
+        /* otherwise, we just return false as default. */
         return options[option] = true;
       }
     }
@@ -134,15 +199,17 @@ class ArgResult {
   }
 
   bool hasOption(String name) {
-    return options.keys.any((option) => option.name == name);
+    return options.keys.any(
+      (option) => option.name == name,
+    );
   }
 
   GetOptionResponse getOption(String name) {
     var mapEntry = options.entries.firstWhere(
-      (entry) => entry.key.name == name || entry.key.abbr == name,
+      (entry) =>
+          entry.key.name == name || entry.key.abbr == name,
     );
 
     return (option: mapEntry.key, input: mapEntry.value);
   }
 }
-

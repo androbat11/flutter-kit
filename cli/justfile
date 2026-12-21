@@ -1,0 +1,34 @@
+# List all available receipes by default
+default:
+    @just --list
+
+lint:
+  dart analyze
+  echo "Running dart code analyzer..."
+
+format:
+   dart format .
+   echo "Formatting project code with Dart Code Style"
+   
+fix-format:
+  dart fix --apply
+  echo "Updating issues found in analyzing the code base"
+
+# Continuously check for errors on file save
+watch:
+   #!/usr/bin/env bash
+   set -euo pipefail
+
+   # set -euo pipefail makes script fail as soon an error is found
+   # -e (exit or error)
+   # -o pipefail (pipefail) 
+   if ! command -v watchexec >/dev/null 2>&1; then
+     echo "watchexec not found. Installing via webi..."
+     curl -sS https://webi.sh/watchexec | sh
+     watchexec -e dart -c -- dart analyze
+     export PATH=$HOME/ .local/bin:$PATH
+   fi
+
+   watchexec -e dart -c -- dart analyze
+
+
