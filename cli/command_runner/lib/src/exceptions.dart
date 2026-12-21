@@ -1,7 +1,7 @@
 /// FormatException: it's a built-in Dart class
 /// that implements Exception.
-/// 
-/// ArgumentException is designed as an exception rather than an Error. 
+///
+/// ArgumentException is designed as an exception rather than an Error.
 /// It includes additional properties to store the command and argument name associated with the error. This provides more context when handling the exception.
 class ArgumentException extends FormatException {
   /// The command that was parsed before discovering the error
