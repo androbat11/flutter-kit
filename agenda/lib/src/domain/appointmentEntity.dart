@@ -1,5 +1,5 @@
-class AppointmentEntity<Id> {
-  final Id id;
+class AppointmentEntity {
+  final String id;
   final String title;
   final String task;
 
