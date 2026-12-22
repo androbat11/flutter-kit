@@ -8,16 +8,15 @@ void main(List<String> arguments) async {
   // onError method
   var commandRunner = CommandRunner(
     // Passes on error callback to the commandRunner
-    
-    onError: (Object error){
-      if (error is Error){
+
+    onError: (Object error) {
+      if (error is Error) {
         throw error;
       }
-      if (error is Exception){
+      if (error is Exception) {
         print(error);
       }
     },
   )..addCommand(HelpCommand());
   commandRunner.run(arguments);
-    
 }
