@@ -1,13 +1,11 @@
+import 'package:agenda/src/adapters/input/cli/agenda_command.dart';
 import 'package:agenda/src/application/use_cases/appointment_use_case.dart';
 import 'package:args/command_runner.dart';
 
-class AppointmentCommand extends Command<void> {
+class AppointmentCommand extends AgendaCommand {
   final ScheduleAppointmentUseCase _schedule;
 
-  AppointmentCommand(this._schedule) {
-    argParser.addOption('title', help: 'Appointment title');
-    argParser.addOption('task', help: 'Define the task');
-  }
+  AppointmentCommand(this._schedule);
 
   /// The word typed in the terminal
   @override
@@ -17,16 +15,18 @@ class AppointmentCommand extends Command<void> {
   String get description => 'Schedule new appointment';
 
   @override
+  Map<String, String> get requiredOptions => const {
+    'title': 'Appointment title',
+    'task': 'Define appointment task'
+  };
+
+  @override
   Future<void> run() async {
-    final title = argResults!.option('title');
-    final task = argResults!.option('task');
+    final title = readRequired('title');
+    final task = readRequired('task');
 
-    // validate later with some kind of mapper
-    if (title == null || task == null) {
-      usageException('Both --title and --task are needed');
-    }
-
-    final saved = await _schedule.execute(null, title, task);
-    print('id: ${saved.id}\n title: ${saved.title}');
+    final savedAppointment = await _schedule.execute(null, title, task);
+    print('id: ${savedAppointment.id}\n title: ${savedAppointment.title}')
   }
+
 }
