@@ -31,7 +31,7 @@ Check the `import` lines against this table before each commit.
     in the *add* and *reschedule* use cases, not in the entity.
   - **Done when:** you have the final field list, rules and actions written down.
 
-- [ ] **Task 2: Clean the template**
+- [x] **Task 2: Clean the template**
   - Empty or delete the sample code in `lib/agenda.dart` and `test/agenda_test.dart`.
   - Name domain files in snake_case, one concept per file: `appointment.dart`, not `agendaEntity.dart`
     (the `file_names` lint expects `lowercase_with_underscores`).
