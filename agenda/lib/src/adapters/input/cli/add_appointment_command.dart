@@ -17,7 +17,7 @@ class AppointmentCommand extends AgendaCommand {
   @override
   Map<String, String> get requiredOptions => const {
     'title': 'Appointment title',
-    'task': 'Define appointment task'
+    'task': 'Define appointment task',
   };
 
   @override
@@ -26,7 +26,6 @@ class AppointmentCommand extends AgendaCommand {
     final task = readRequired('task');
 
     final savedAppointment = await _schedule.execute(null, title, task);
-    print('id: ${savedAppointment.id}\n title: ${savedAppointment.title}')
+    print('id: ${savedAppointment.id}\n title: ${savedAppointment.title}');
   }
-
 }
