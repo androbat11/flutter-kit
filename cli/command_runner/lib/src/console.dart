@@ -86,8 +86,8 @@ enum ConsoleColor {
   }
 }
 
-// This code defines an extension called TextRenderUtils on the String class (extension TextRenderUtils on String). Extensions let you 
-// add new getters and methods to an existing type 
+// This code defines an extension called TextRenderUtils on the String class (extension TextRenderUtils on String). Extensions let you
+// add new getters and methods to an existing type
 extension TextRenderUtils on String {
   String get errorText =>
       ConsoleColor.red.applyForeground(this);
