@@ -6,3 +6,5 @@ class AppointmentEntity {
   // Let's Dart build the object at compile time
   const AppointmentEntity(this.id, this.title, this.task);
 }
+
+

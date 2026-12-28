@@ -5,6 +5,7 @@ abstract class AgendaCommand extends Command<void> {
     requiredOptions.forEach(
       (name, help) => argParser.addOption(name, help: help),
     );
+    print("Sample command...");
   }
 
   /// Option name -> help text. Each command overrides this with its own.

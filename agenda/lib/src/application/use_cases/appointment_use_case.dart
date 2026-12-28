@@ -9,4 +9,7 @@ class ScheduleAppointmentUseCase {
   Future<AppointmentEntity> execute(String? id, String title, String task) {
     return _repository.create(AppointmentEntity(id, title, task));
   }
+  Future<String> edit(String id){
+    return _repository.update(AppointmentEntity(id));
+  }
 }
