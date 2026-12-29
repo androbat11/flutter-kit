@@ -7,7 +7,6 @@ class AppointmentCommand extends AgendaCommand {
 
   AppointmentCommand(this._schedule);
 
-  /// The word typed in the terminal
   @override
   String get name => 'add';
 
@@ -25,7 +24,10 @@ class AppointmentCommand extends AgendaCommand {
     final title = readRequired('title');
     final task = readRequired('task');
 
-    final savedAppointment = await _schedule.execute(null, title, task);
-    print('id: ${savedAppointment.id}\n title: ${savedAppointment.title}');
+    await _schedule.execute(null, title, task);
+
+    print("Executed Appointment successfully");
+
+    
   }
 }

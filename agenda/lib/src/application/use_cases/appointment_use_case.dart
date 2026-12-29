@@ -6,10 +6,15 @@ class ScheduleAppointmentUseCase {
 
   ScheduleAppointmentUseCase(this._repository);
 
-  Future<AppointmentEntity> execute(String? id, String title, String task) {
+  Future<void> execute(String? id, String title, String task) {
     return _repository.create(AppointmentEntity(id, title, task));
   }
-  Future<String> edit(String id){
-    return _repository.update(AppointmentEntity(id));
+
+  Future<void> edit(String id, String title, String task) {
+    return _repository.update(AppointmentEntity(id, title, task));
+  }
+
+  Future<List<AppointmentEntity>> get() {
+    return _repository.get();
   }
 }

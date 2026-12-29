@@ -7,4 +7,8 @@ class AppointmentEntity {
   const AppointmentEntity(this.id, this.title, this.task);
 }
 
+// class AppointmentEntityWithId {
+//   final String id;
 
+//   const AppointmentEntityWithId(this.id);
+// }

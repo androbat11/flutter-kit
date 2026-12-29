@@ -6,7 +6,7 @@ class AppointmentStorageRepository implements AppointmentRepository {
   int _lastIdentifier = 0;
 
   @override
-  Future<AppointmentEntity> create(AppointmentEntity appointment) async {
+  Future<void> create(AppointmentEntity appointment) async {
     String identifier = '${++_lastIdentifier}';
 
     AppointmentEntity savedAppointment = AppointmentEntity(
@@ -15,7 +15,26 @@ class AppointmentStorageRepository implements AppointmentRepository {
       appointment.task,
     );
 
+    // We're going to define something to return
     _appointments.add(savedAppointment);
-    return savedAppointment;
+  }
+
+  @override
+  Future<void> update(AppointmentEntity appointment) async {
+    final appointmentIndex = _appointments.indexWhere(
+      (appointmentValue) => appointmentValue.id == appointment.id,
+    );
+
+    if (appointmentIndex == -1)
+      throw StateError('Appointment $appointmentIndex not found');
+
+    // _appointments[appointmentId].title = title;
+    // _appointments[appointmentId].task = task;
+    // var updatedAppointment = AppointmentEntity(appointmentId, title, task);
+    _appointments[appointmentIndex] = appointment;
+  }
+
+  Future<List<AppointmentEntity>> get() async {
+    return _appointments.map((appointment));
   }
 }
