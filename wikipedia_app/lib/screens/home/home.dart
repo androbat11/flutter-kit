@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wikipedia_app/location_detail/location_detail.dart';
 
 class Home extends StatelessWidget {
 
@@ -6,7 +7,7 @@ class Home extends StatelessWidget {
   Widget build(BuildContext context){
     return Scaffold(
       appBar: AppBarWidget(),
-      body: Text('X'),
+      body: LocationDetail(),
     );
   }
 }
