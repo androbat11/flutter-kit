@@ -10,6 +10,8 @@ class AppointmentCommand extends AgendaCommand {
   @override
   String get name => 'add';
 
+  
+
   @override
   String get description => 'Schedule new appointment';
 

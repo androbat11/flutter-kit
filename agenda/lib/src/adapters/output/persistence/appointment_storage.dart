@@ -34,7 +34,7 @@ class AppointmentStorageRepository implements AppointmentRepository {
     _appointments[appointmentIndex] = appointment;
   }
 
-  Future<List<AppointmentEntity>> get() async {
-    return _appointments.map((appointment));
+  Future<void> get() async {
+    _appointments.forEach((appointment) => print("$appointment"));
   }
 }

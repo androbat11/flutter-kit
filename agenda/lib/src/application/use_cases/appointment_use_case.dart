@@ -14,7 +14,7 @@ class ScheduleAppointmentUseCase {
     return _repository.update(AppointmentEntity(id, title, task));
   }
 
-  Future<List<AppointmentEntity>> get() {
+  Future<void> get() {
     return _repository.get();
   }
 }

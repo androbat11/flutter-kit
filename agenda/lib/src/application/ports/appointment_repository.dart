@@ -5,5 +5,5 @@ abstract interface class AppointmentRepository {
   // when the return is supposed to be void.
   Future<void> create(AppointmentEntity appointment);
   Future<void> update(AppointmentEntity appointment);
-  Future<List<AppointmentEntity>> get();
+  Future<void> get();
 }
